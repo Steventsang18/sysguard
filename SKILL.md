@@ -1,17 +1,19 @@
 ---
-name: OpenClaw Health Guard
-slug: openclaw-health-guard
+name: SysGuard
+slug: sysguard
 version: 1.3.1
-description: OpenClaw 系统健康守护技能 - 智能监控、主动告警、安全清理
+description: 🛡️ SysGuard - OpenClaw 系统守护，智能监控、主动告警、安全清理
 metadata:
   category: system
   skills: ["health", "monitor", "guard", "alert", "process", "openclaw"]
-  clawdbot:
-    emoji: 🛡️
+  openclaw:
+    emoji: "🛡️"
     os: ["linux"]
 ---
 
-# OpenClaw Health Guard
+# SysGuard - 系统守护
+
+> 🛡️ SysGuard - 守护你的系统
 
 零依赖的 OpenClaw 系统健康守护技能，纯 Shell 实现。
 
@@ -22,7 +24,6 @@ metadata:
 | 🔍 智能监控 | 负载、CPU、内存、进程、Gateway |
 | ⚠️ 主动告警 | 多级告警，用户提前感知 |
 | 🧹 安全清理 | 保护活跃进程，只清理卡死进程 |
-| 📱 飞书通知 | 可选消息推送 |
 
 ## 告警等级
 
@@ -33,48 +34,46 @@ metadata:
 | 严重 | 负载 > 3.0 | 🟠 |
 | 危险 | 负载 > 4.0 | 🔴 |
 
+## 极简指令
+
+| 指令 | 功能 | 示例 |
+|------|------|------|
+| `gs` | 查看系统状态 | `gs` |
+| `gp` | 查看进程列表 | `gp` |
+| `gk3` | 停止进程3 | `gk3` |
+| `gc` | 自动清理 | `gc` |
+
+## 安装
+
+```bash
+clawhub install sysguard
+cd ~/.openclaw/workspace/skills/sysguard
+sudo ./scripts/install.sh
+```
+
 ## 快速开始
 
 ```bash
-# 安装
-clawhub install openclaw-health-guard
-cd ~/.openclaw/workspace/skills/openclaw-health-guard
-sudo ./scripts/install.sh
+# 查看系统状态
+gs
 
-# 查看状态
-openclaw-health status
+# 查看进程列表
+gp
 
-# 检查并告警
-openclaw-health check
+# 停止序号3的进程
+gk3
 
-# 手动清理
-openclaw-health clean
-
-# 暂停/恢复
-openclaw-health pause
-openclaw-health resume
+# 自动清理异常进程
+gc
 ```
 
-## 安全机制
+## 为什么选择 SysGuard？
 
-- 默认只告警不清理（`AUTO_CLEAN=false`）
-- 保护进程列表不清理
-- 有 I/O 活动的进程不清理
-- 关键工作前可暂停守护
+- ✅ **零依赖** - 纯 Shell 实现，无需安装任何依赖
+- ✅ **极简指令** - 双字母指令，无需记忆复杂命令
+- ✅ **安全可靠** - 保护活跃进程，只清理卡死进程
+- ✅ **专业守护** - 多级告警，提前感知风险
 
-## 配置
+## License
 
-`/etc/openclaw-health/health.conf`
-
-```bash
-LOAD_WARNING=2.0
-LOAD_THRESHOLD=3.0
-AUTO_CLEAN=false
-FEISHU_WEBHOOK=""
-```
-
-## 技术特点
-
-- 纯 Shell 实现，零依赖
-- 主动告警，用户体验好
-- 安全清理，不中断工作
+MIT

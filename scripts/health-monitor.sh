@@ -1,5 +1,5 @@
 #!/bin/bash
-# OpenClaw Health Guard - 系统健康守护
+# SysGuard - 系统守护
 # 版本: 1.3.1
 # 定位: OpenClaw 的"小型医生"，帮助用户了解系统状况
 
@@ -291,7 +291,7 @@ case "$cmd" in
     install)     bash "$SCRIPT_DIR/install.sh" ;;
     h|help|--help|-h|*)
         echo ""
-        echo "🛡️ OpenClaw Health Guard - 系统健康医生"
+        echo "🛡️ SysGuard - 系统守护"
         echo ""
         echo "┌─────┬───────────────────────────────┐"
         echo "│ 指令│ 说明                          │"
