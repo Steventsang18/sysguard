@@ -10,6 +10,12 @@ source "$(dirname "${BASH_SOURCE[0]}")/lib/util.sh"
 DATA_DIR="$(dirname "${BASH_SOURCE[0]}")/../data"
 HISTORY_DIR="$DATA_DIR/history"
 
+# === Check jq availability ===
+JQ_AVAILABLE=false
+if command -v jq &>/dev/null; then
+    JQ_AVAILABLE=true
+fi
+
 # === Generate Trend Chart ===
 show_trend() {
     local hours="${1:-24}"
@@ -28,43 +34,57 @@ show_trend() {
         return
     fi
     
-    # Extract CPU trend
+    # Use jq if available, otherwise warn
+    if [[ "$JQ_AVAILABLE" == "false" ]]; then
+        echo "⚠️ jq 未安装，趋势图表需要 jq 支持"
+        echo "💡 安装 jq: apt install jq"
+        return
+    fi
+    
+    # Extract CPU values using jq
     echo "📊 CPU 使用率"
-    generate_bar() {
-        local values=$(grep -o '"cpu":.*"value":[0-9]*' "$history_file" 2>/dev/null | grep -o '[0-9]*$' | tail -${hours})
-        if [[ -z "$values" ]]; then
-            echo " 暂无数据"
-            return
-        fi
-        
-        for val in $values; do
-            local bars=$((val / 10))
-            printf "  %3s%% | " "$val"
-            printf "█%.0s" $(seq 1 $bars 2>/dev/null) 2>/dev/null || true
-            printf "░%.0s" $(seq 1 $((10-bars)) 2>/dev/null) 2>/dev/null || true
-            printf " %s\n" "$( [[ $val -ge $TH_CPU_CRIT ]] && echo '🔴' || [[ $val -ge $TH_CPU_WARN ]] && echo '⚠️' || echo '✅' )"
+    local cpu_values=$(jq -r '.[].cpu.value' "$history_file" 2>/dev/null | tail -${hours})
+    if [[ -z "$cpu_values" ]]; then
+        echo " 暂无数据"
+    else
+        echo "$cpu_values" | while read -r val; do
+            local bars=$((${val%%.*} / 10))
+            local empty=$((10 - bars))
+            printf "  %5s%% | " "$val"
+            printf "█%.0s" $(seq 1 $bars 2>/dev/null) || true
+            printf "░%.0s" $(seq 1 $empty 2>/dev/null) || true
+            local int_val=${val%%.*}
+            if [[ $int_val -ge $TH_CPU_CRIT ]]; then
+                printf " 🔴\n"
+            elif [[ $int_val -ge $TH_CPU_WARN ]]; then
+                printf " ⚠️\n"
+            else
+                printf " ✅\n"
+            fi
         done
-    }
-    generate_bar
+    fi
     
     echo ""
     echo "📊 内存使用率"
-    generate_mem_bar() {
-        local values=$(grep -o '"mem":.*"value":[0-9]*' "$history_file" 2>/dev/null | grep -o '[0-9]*$' | tail -${hours})
-        if [[ -z "$values" ]]; then
-            echo " 暂无数据"
-            return
-        fi
-        
-        for val in $values; do
-            local bars=$((val / 10))
-            printf "  %3s%% | " "$val"
-            printf "█%.0s" $(seq 1 $bars 2>/dev/null) 2>/dev/null || true
-            printf "░%.0s" $(seq 1 $((10-bars)) 2>/dev/null) 2>/dev/null || true
-            printf " %s\n" "$( [[ $val -ge $TH_MEM_CRIT ]] && echo '🔴' || [[ $val -ge $TH_MEM_WARN ]] && echo '⚠️' || echo '✅' )"
+    local mem_values=$(jq -r '.[].mem.value' "$history_file" 2>/dev/null | tail -${hours})
+    if [[ -z "$mem_values" ]]; then
+        echo " 暂无数据"
+    else
+        echo "$mem_values" | while read -r val; do
+            local bars=$((${val%%.*} / 10))
+            local empty=$((10 - bars))
+            printf "  %5s%% | " "$val"
+            printf "█%.0s" $(seq 1 $bars 2>/dev/null) || true
+            printf "░%.0s" $(seq 1 $empty 2>/dev/null) || true
+            if [[ $val -ge $TH_MEM_CRIT ]]; then
+                printf " 🔴\n"
+            elif [[ $val -ge $TH_MEM_WARN ]]; then
+                printf " ⚠️\n"
+            else
+                printf " ✅\n"
+            fi
         done
-    }
-    generate_mem_bar
+    fi
     
     echo ""
     echo "📊 Gateway 状态"
