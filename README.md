@@ -1,107 +1,171 @@
-# 🛡️ SysGuard
+# 🛡️ SysGuard - OpenClaw 系统守护
 
-> SysGuard - 守护你的系统
+> 守护你的 OpenClaw 系统
 
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Shell](https://img.shields.io/badge/Shell-Bash-green.svg)]()
 
-零依赖的 OpenClaw 系统守护，智能监控、主动告警、安全清理。
+**零依赖、极轻量、IM友好**
 
 ---
 
-## 为什么选择 SysGuard？
+## ✨ 核心特性
 
 | 特性 | 说明 |
 |------|------|
-| 🔍 **智能监控** | 负载、CPU、内存、进程、Gateway 状态 |
-| ⚠️ **主动告警** | 多级告警（正常/警告/严重/危险） |
-| 🧹 **安全清理** | 保护活跃进程，只清理卡死进程 |
-| ⚡ **极简指令** | 双字母指令，无需记忆复杂命令 |
-| 📦 **零依赖** | 纯 Shell 实现，无需安装任何依赖 |
+| 🏥 **健康检查** | CPU、内存、磁盘、Gateway 状态实时监控 |
+| 🔔 **透明通知** | 异常时通知用户，由用户决定是否重启（不自作主张） |
+| 📊 **可视化** | 纯文本趋势图表，IM 软件内直接查看 |
+| 🔍 **智能诊断** | 8 大隐藏事件自动检测 |
+| 🧹 **安全清理** | 缓存清理，释放空间 |
+| ⚡ **零依赖** | 纯 Shell 实现，无需安装任何软件 |
 
 ---
 
-## 极简指令
+## 🚀 快速开始
 
-| 指令 | 功能 | 示例 |
-|------|------|------|
-| `gs` | 查看系统状态 | `gs` |
-| `gp` | 查看进程列表 | `gp` |
-| `gk3` | 停止进程3 | `gk3` |
-| `gc` | 自动清理 | `gc` |
-
----
-
-## 安装
+### 安装
 
 ```bash
-# ClawHub 安装
-clawhub install sysguard
+# 方式1: 符号链接（推荐）
+ln -s ~/.openclaw/workspace/skills/sysguard/sysguard.sh /usr/local/bin/gs
 
-# 进入目录
-cd ~/.openclaw/workspace/skills/sysguard
+# 方式2: 直接使用
+~/.openclaw/workspace/skills/sysguard/sysguard.sh status
+```
 
-# 安装系统服务
-sudo ./scripts/install.sh
+### 配置通知（可选）
+
+编辑配置文件：
+```bash
+vim ~/.openclaw/workspace/skills/sysguard/config/sysguard.conf
+```
+
+```bash
+NOTIFY_CHANNEL=feishu
+FEISHU_WEBHOOK_URL=https://open.feishu.cn/open-apis/bot/v2/hook/xxx
 ```
 
 ---
 
-## 使用示例
+## 📋 指令一览
 
-### 查看系统状态
+| 指令 | 功能 |
+|------|------|
+| `gs` | IM友好状态面板 |
+| `gs check` | 执行健康检查 |
+| `gs diagnose` | 8大隐藏事件诊断 |
+| `gs trend` | 显示24h趋势图表 |
+| `gs clean` | 清理缓存 |
+| `gs monitor` | 启动监控守护进程 |
+| `gs help` | 显示帮助 |
 
-```bash
-$ gs
+---
 
-🛡️ SysGuard - 系统状态
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-负载: 1.2 (正常 🟢)
-CPU:  35%
-内存: 62%
-Gateway: ✅ 运行中
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-💡 指令: gs(状态) gp(进程) gk序号(停止) gc(清理)
+## 📊 功能详解
+
+### 方向 A：快速检测 + 透明通知
+
+进程异常后 **< 30 秒** 发现并通知用户，把重启控制权交回给用户。
+
+```
+🚨 SysGuard 监控告警
+
+⏰ 时间: 2026-03-24 00:40
+🔴 状态: Gateway 无响应
+
+📋 可能原因:
+• 进程崩溃或内存不足
+• 系统负载过高
+
+🔧 建议操作:
+• 执行 'openclaw gateway restart' 重启
 ```
 
-### 查看进程列表
+### 方向 B：纯文本可视化
 
-```bash
-$ gp
+IM 软件内直接查看，无需跳转到浏览器。
 
-📊 进程列表:
-┌──────┬──────────┬───────┬───────┬──────────────┐
-│ 序号 │   PID    │ CPU%  │ MEM%  │     描述     │
-├──────┼──────────┼───────┼───────┼──────────────┤
-│   1  │ 778953   │  183% │  3.1% │ 消息处理     │
-│   2  │ 778941   │  22.5%│  1.5% │ 消息处理     │
-│   3  │ 695808   │  1.5% │ 10.0% │ Gateway🛡    │
-└──────┴──────────┴───────┴───────┴──────────────┘
-
-💡 输入 gk序号 停止进程，如: gk3 或 gk 3
-   🛡 = 安全进程
+```
+📊 SysGuard 状态面板
+━━━━━━━━━━━━━━━━━━━━━━
+🕐 2026-03-24 00:40 | up 5d 12h
+━━━━━━━━━━━━━━━━━━━━━━
+CPU   █████░░░░░ 54% ✅
+内存  ████░░░░░░ 40% ✅
+磁盘  ███████░░░ 74% ✅
+Gateway ✅ 运行中 (PID:3338082)
+━━━━━━━━━━━━━━━━━━━━━━
 ```
 
-### 停止进程
+### 方向 C：8 大隐藏事件诊断
 
-```bash
-$ gk3
+| # | 事件 | 用户体验影响 |
+|---|------|------------|
+| 1 | Gateway 无响应 | 完全无响应 |
+| 2 | 磁盘空间不足 | 备份失败、异常 |
+| 3 | 内存泄漏 | 越来越慢 |
+| 4 | API 响应超时 | 回复变慢 |
+| 5 | 进程数异常 | 系统负载高 |
+| 6 | 日志暴涨 | 磁盘耗尽 |
+| 7 | Cron 堆积 | 任务卡死 |
+| 8 | 网络丢包 | 超时/失败 |
 
-✅ 已停止进程 778953 (消息处理)
+---
+
+## 🏗️ 项目结构
+
+```
+sysguard/
+├── sysguard.sh              # 主入口
+├── SKILL.md                 # OpenClaw 技能定义
+├── README.md                # 本文档
+├── LICENSE                  # MIT 许可证
+├── config/
+│   └── sysguard.conf       # 配置文件
+├── data/
+│   └── history/            # JSON 历史数据
+└── scripts/
+    ├── lib/
+    │   ├── config.sh       # 配置库
+    │   ├── logger.sh       # 日志库
+    │   └── util.sh         # 工具库
+    ├── health_check.sh     # 健康检查
+    ├── diagnostics.sh      # 诊断引擎
+    ├── notifier.sh         # 通知模块
+    ├── trend.sh            # 趋势图表
+    ├── ui.sh              # UI 格式化
+    ├── clean.sh           # 清理模块
+    └── monitor.sh         # 监控引擎
 ```
 
 ---
 
-## 告警等级
+## 🎯 与 AgentFlow 对比
 
-| 等级 | 条件 | 说明 |
-|------|------|------|
-| 🟢 正常 | 负载 < 2.0 | 系统运行良好 |
-| 🟡 警告 | 负载 > 2.0 | 注意观察 |
-| 🟠 严重 | 负载 > 3.0 | 建议处理 |
-| 🔴 危险 | 负载 > 4.0 | 立即处理 |
+| 维度 | AgentFlow | SysGuard |
+|------|-----------|----------|
+| 进程自愈 | ❌ | ✅ 透明通知 |
+| Gateway RPC 集成 | ❌ | ✅ 深度探测 |
+| 趋势预警 | ❌ | ✅ 趋势图表 |
+| IM 友好输出 | ⚠️ 基础 | ✅ 优化 |
+| 诊断知识库 | ❌ | ✅ 8大事件 |
 
 ---
 
-## License
+## 📄 许可证
 
-MIT
+[MIT License](LICENSE)
+
+---
+
+## 👤 作者
+
+**曾鹏祥**
+
+- GitHub: [Steventsang18](https://github.com/Steventsang18)
+- 主页: https://github.com/Steventsang18/sysguard
+
+---
+
+**🛡️ SysGuard - 守护你的系统**
