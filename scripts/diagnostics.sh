@@ -86,7 +86,7 @@ run_diagnostics() {
     fi
     
     echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
-    echo "💡 如有疑问，请执行 'gs --verbose' 获取详细信息"
+    echo "💡 执行 'sgch' 进行详细检查"
 }
 
 export -f run_diagnostics

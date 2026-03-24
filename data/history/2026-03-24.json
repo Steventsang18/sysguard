@@ -74,4 +74,30 @@
   "load_avg": "3.57, 3.79, 4.18",
   "processes": 165
 }
+,
+  {
+  "timestamp": "2026-03-24 14:31:29",
+  "cpu": {"value": 45.5, "status": "normal"},
+  "mem": {"value": 41, "status": "normal"},
+  "disk": {"value": 74, "status": "normal"},
+  "data_disk": {"value": 3, "status": "normal"},
+  "gateway": "up",
+  "pid": 3338082,
+  "uptime": "up 2 days, 17 hours, 46 minutes",
+  "load_avg": "2.22, 2.02, 2.19",
+  "processes": 167
+}
+,
+  {
+  "timestamp": "2026-03-24 14:31:39",
+  "cpu": {"value": 63.6, "status": "normal"},
+  "mem": {"value": 43, "status": "normal"},
+  "disk": {"value": 74, "status": "normal"},
+  "data_disk": {"value": 3, "status": "normal"},
+  "gateway": "up",
+  "pid": 3338082,
+  "uptime": "up 2 days, 17 hours, 46 minutes",
+  "load_avg": "2.65, 2.12, 2.22",
+  "processes": 165
+}
 ]

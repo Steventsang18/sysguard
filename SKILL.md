@@ -4,52 +4,48 @@
 
 ## 功能
 
-- **健康检查**: CPU/内存/磁盘/Gateway 状态
-- **透明通知**: 异常时通知用户，由用户决定是否重启
-- **趋势图表**: 纯文本可视化数据趋势
-- **智能诊断**: 8 大隐藏事件检测
-- **缓存清理**: 自动清理临时文件
+- **系统状态**: CPU/内存/磁盘/Gateway 实时监控
+- **健康检查**: 详细检测各项指标
+- **诊断报告**: 8 大隐藏事件检测
+- **趋势图表**: 纯文本可视化趋势
+- **缓存清理**: 释放磁盘空间
+- **守护监控**: 持续后台监控
 
 ## 指令
 
-| 指令 | 功能 |
+| 命令 | 功能 |
 |------|------|
-| `gs` | 显示系统状态（IM友好） |
-| `gs check` | 执行健康检查 |
-| `gs diagnose` | 运行诊断报告 |
-| `gs trend` | 显示24h趋势图表 |
-| `gs clean` | 清理缓存 |
+| `sg` | 系统状态 + 命令提示 |
+| `sgc` | 清理缓存 |
+| `sgch` | 健康检查 |
+| `sgd` | 诊断报告 |
+| `sgt [小时]` | 趋势图（默认12小时） |
+| `sgm` | 守护监控 |
+
+## 使用示例
+
+```
+sg        # 查看系统状态
+sgc       # 清理缓存
+sgch      # 运行健康检查
+sgd       # 生成诊断报告
+sgt 24    # 查看24小时趋势
+sgm       # 启动守护监控
+```
 
 ## 安装
 
-```bash
-# 手动安装
-git clone https://github.com/Steventsang18/sysguard.git
-cd sysguard
-chmod +x scripts/*.sh
-
-# 配置通知
-./scripts/sysguard.sh configure
-```
-
-## 配置
-
-编辑 `config/sysguard.conf`:
-
-```bash
-NOTIFY_CHANNEL=feishu
-FEISHU_WEBHOOK_URL=https://open.feishu.cn/open-apis/bot/v2/hook/xxx
-```
+已在 OpenClaw 部署，直接使用即可。
 
 ## 技术特点
 
 - 零依赖（纯 Shell）
 - < 2s 响应时间
-- JSON 历史数据
 - IM 友好输出
+- 中文优先
 
 ---
 
-**版本**: v2.0.0  
-**作者**: Steventsang18  
+**版本**: v2.1.0
+**作者**: Steventsang18
 **许可证**: MIT

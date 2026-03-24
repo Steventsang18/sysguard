@@ -50,15 +50,16 @@ FEISHU_WEBHOOK_URL=https://open.feishu.cn/open-apis/bot/v2/hook/xxx
 
 ## 📋 指令一览
 
-| 指令 | 功能 |
+| 命令 | 功能 |
 |------|------|
-| `gs` | IM友好状态面板 |
-| `gs check` | 执行健康检查 |
-| `gs diagnose` | 8大隐藏事件诊断 |
-| `gs trend` | 显示24h趋势图表 |
-| `gs clean` | 清理缓存 |
-| `gs monitor` | 启动监控守护进程 |
-| `gs help` | 显示帮助 |
+| `sg` | 系统状态 + 命令提示 |
+| `sgc` | 清理缓存 |
+| `sgch` | 健康检查 |
+| `sgd` | 诊断报告 |
+| `sgt [小时]` | 趋势图（默认12小时） |
+| `sgm` | 守护监控 |
+
+**💡 每次 sg 会显示所有命令提示**
 
 ---
 
@@ -79,7 +80,7 @@ FEISHU_WEBHOOK_URL=https://open.feishu.cn/open-apis/bot/v2/hook/xxx
 • 系统负载过高
 
 🔧 建议操作:
-• 执行 'openclaw gateway restart' 重启
+• 执行 'sgm' 启动守护监控
 ```
 
 ### 方向 B：纯文本可视化
@@ -117,8 +118,9 @@ Gateway ✅ 运行中 (PID:3338082)
 
 ```
 sysguard/
-├── sysguard.sh              # 主入口
-├── SKILL.md                 # OpenClaw 技能定义
+├── scripts/
+│   ├── sysguard.sh          # 主入口
+│   ├── health_check.sh      # 健康检查
 ├── README.md                # 本文档
 ├── LICENSE                  # MIT 许可证
 ├── config/

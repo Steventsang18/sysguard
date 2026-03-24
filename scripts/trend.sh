@@ -92,7 +92,7 @@ show_trend() {
     
     echo ""
     echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
-    echo "💡 建议: 'gs diagnose' 查看详细诊断"
+    echo "💡 执行 'sgd' 查看详细诊断"
 }
 
 export -f show_trend
