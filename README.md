@@ -39,15 +39,26 @@
 
 ## 🚀 Quick Start
 
-### Installation
+### Installation (For OpenClaw Admins)
 
 ```bash
-# Symlink (recommended)
-ln -s ~/.openclaw/workspace/skills/sysguard/scripts/sysguard.sh /usr/local/bin/sg
+# One-click install via ClawHub (recommended)
+clawhub install sysguard
 
-# Direct use
-~/.openclaw/workspace/skills/sysguard/scripts/sysguard.sh sg
+# Or clone from GitHub
+git clone https://github.com/Steventsang18/sysguard.git
 ```
+
+Once installed, **all users** can use SysGuard in any IM conversation — Feishu, WeChat Work, DingTalk, WeChat, etc. — by simply talking to the bot:
+
+```
+User: sg
+Bot: 📊 SysGuard Status
+     CPU   █████░░░░░ 54% ✅
+     ...
+```
+
+### Usage
 
 ### Configuration (Optional)
 

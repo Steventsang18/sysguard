@@ -35,7 +35,17 @@ sgm       # 启动守护监控
 
 ## 安装
 
-已在 OpenClaw 部署，直接使用即可。
+### 方式一：ClawHub 一键安装（推荐）
+```bash
+clawhub install sysguard
+```
+
+### 方式二：GitHub 克隆
+```bash
+git clone https://github.com/Steventsang18/sysguard.git
+```
+
+安装完成后，所有用户在任何 IM 对话中直接说 `sg` 即可使用。
 
 ## 技术特点
 

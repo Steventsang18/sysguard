@@ -1,7 +1,7 @@
 {
   "name": "SysGuard",
   "slug": "sysguard",
-  "version": "1.3.1",
+  "version": "2.1.0",
   "description": "🛡️ SysGuard - OpenClaw 系统守护，智能监控、主动告警、安全清理",
   "author": "曾鹏祥",
   "license": "MIT",
