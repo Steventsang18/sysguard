@@ -1,42 +1,56 @@
-# 🛡️ SysGuard - OpenClaw 系统守护
+# 🛡️ SysGuard - System Guardian for OpenClaw
 
-> 守护你的 OpenClaw 系统
+> Zero-dependency, ultra-lightweight, IM-friendly system monitoring
 
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Shell](https://img.shields.io/badge/Shell-Bash-green.svg)]()
 
-**零依赖、极轻量、IM友好**
+**SysGuard** is a pure Shell-based system guardian for OpenClaw. It provides real-time monitoring, intelligent diagnostics, and transparent notifications — all within your IM client.
 
 ---
 
-## ✨ 核心特性
+## ✨ Features
 
-| 特性 | 说明 |
-|------|------|
-| 🏥 **健康检查** | CPU、内存、磁盘、Gateway 状态实时监控 |
-| 🔔 **透明通知** | 异常时通知用户，由用户决定是否重启（不自作主张） |
-| 📊 **可视化** | 纯文本趋势图表，IM 软件内直接查看 |
-| 🔍 **智能诊断** | 8 大隐藏事件自动检测 |
-| 🧹 **安全清理** | 缓存清理，释放空间 |
-| ⚡ **零依赖** | 纯 Shell 实现，无需安装任何软件 |
+| Feature | Description |
+|---------|-------------|
+| 🏥 **Health Check** | Real-time CPU, Memory, Disk, Gateway monitoring |
+| 🔔 **Transparent Notification** | Alerts on anomalies, user decides restart (no auto-restart) |
+| 📊 **Visualization** | Text-based trend charts, viewable directly in IM |
+| 🔍 **Smart Diagnostics** | 8 hidden events auto-detection |
+| 🧹 **Safe Cleaning** | Cache cleanup to free disk space |
+| ⚡ **Zero Dependencies** | Pure Shell, no external packages needed |
 
 ---
 
-## 🚀 快速开始
+## 📋 Commands
 
-### 安装
+| Command | Description |
+|---------|-------------|
+| `sg` | System status + command hints |
+| `sgc` | Clean cache |
+| `sgch` | Health check |
+| `sgd` | Diagnostic report |
+| `sgt [hours]` | Trend chart (default: 12h) |
+| `sgm` | Daemon monitor |
+
+> 💡 **Every `sg` displays all available commands** — build muscle memory fast
+
+---
+
+## 🚀 Quick Start
+
+### Installation
 
 ```bash
-# 方式1: 符号链接（推荐）
-ln -s ~/.openclaw/workspace/skills/sysguard/sysguard.sh /usr/local/bin/gs
+# Symlink (recommended)
+ln -s ~/.openclaw/workspace/skills/sysguard/scripts/sysguard.sh /usr/local/bin/sg
 
-# 方式2: 直接使用
-~/.openclaw/workspace/skills/sysguard/sysguard.sh status
+# Direct use
+~/.openclaw/workspace/skills/sysguard/scripts/sysguard.sh sg
 ```
 
-### 配置通知（可选）
+### Configuration (Optional)
 
-编辑配置文件：
 ```bash
 vim ~/.openclaw/workspace/skills/sysguard/config/sysguard.conf
 ```
@@ -48,126 +62,103 @@ FEISHU_WEBHOOK_URL=https://open.feishu.cn/open-apis/bot/v2/hook/xxx
 
 ---
 
-## 📋 指令一览
+## 📊 Examples
 
-| 命令 | 功能 |
-|------|------|
-| `sg` | 系统状态 + 命令提示 |
-| `sgc` | 清理缓存 |
-| `sgch` | 健康检查 |
-| `sgd` | 诊断报告 |
-| `sgt [小时]` | 趋势图（默认12小时） |
-| `sgm` | 守护监控 |
-
-**💡 每次 sg 会显示所有命令提示**
-
----
-
-## 📊 功能详解
-
-### 方向 A：快速检测 + 透明通知
-
-进程异常后 **< 30 秒** 发现并通知用户，把重启控制权交回给用户。
+### Status Panel
 
 ```
-🚨 SysGuard 监控告警
-
-⏰ 时间: 2026-03-24 00:40
-🔴 状态: Gateway 无响应
-
-📋 可能原因:
-• 进程崩溃或内存不足
-• 系统负载过高
-
-🔧 建议操作:
-• 执行 'sgm' 启动守护监控
-```
-
-### 方向 B：纯文本可视化
-
-IM 软件内直接查看，无需跳转到浏览器。
-
-```
-📊 SysGuard 状态面板
+📊 SysGuard Status
 ━━━━━━━━━━━━━━━━━━━━━━
 🕐 2026-03-24 00:40 | up 5d 12h
 ━━━━━━━━━━━━━━━━━━━━━━
 CPU   █████░░░░░ 54% ✅
-内存  ████░░░░░░ 40% ✅
-磁盘  ███████░░░ 74% ✅
-Gateway ✅ 运行中 (PID:3338082)
+Memory ████░░░░░░ 40% ✅
+Disk   ███████░░░ 74% ✅
+Gateway ✅ Running (PID:3338082)
 ━━━━━━━━━━━━━━━━━━━━━━
+💡 sgc | sgch | sgd | sgt | sgm
 ```
 
-### 方向 C：8 大隐藏事件诊断
+### Alert Notification
 
-| # | 事件 | 用户体验影响 |
-|---|------|------------|
-| 1 | Gateway 无响应 | 完全无响应 |
-| 2 | 磁盘空间不足 | 备份失败、异常 |
-| 3 | 内存泄漏 | 越来越慢 |
-| 4 | API 响应超时 | 回复变慢 |
-| 5 | 进程数异常 | 系统负载高 |
-| 6 | 日志暴涨 | 磁盘耗尽 |
-| 7 | Cron 堆积 | 任务卡死 |
-| 8 | 网络丢包 | 超时/失败 |
+```
+🚨 SysGuard Alert
+
+⏰ Time: 2026-03-24 00:40
+🔴 Status: Gateway unresponsive
+
+📋 Possible Causes:
+• Process crash or OOM
+• High system load
+
+🔧 Suggested Action:
+• Run 'sgm' to start daemon monitor
+```
 
 ---
 
-## 🏗️ 项目结构
+## 🔍 8 Hidden Events
+
+| # | Event | Impact |
+|---|-------|--------|
+| 1 | Gateway unresponsive | Total failure |
+| 2 | Disk space low | Backup fails |
+| 3 | Memory leak | Degrading performance |
+| 4 | API timeout | Slow replies |
+| 5 | Process overflow | High system load |
+| 6 | Log explosion | Disk exhaustion |
+| 7 | Cron buildup | Tasks stuck |
+| 8 | Network packet loss | Timeouts |
+
+---
+
+## 🏗️ Project Structure
 
 ```
 sysguard/
 ├── scripts/
-│   ├── sysguard.sh          # 主入口
-│   ├── health_check.sh      # 健康检查
-├── README.md                # 本文档
-├── LICENSE                  # MIT 许可证
+│   ├── sysguard.sh          # Main entry
+│   ├── health_check.sh      # Health check
+│   ├── diagnostics.sh       # Diagnostics engine
+│   ├── trend.sh             # Trend charts
+│   ├── clean.sh             # Cache cleaner
+│   ├── monitor.sh           # Daemon monitor
+│   ├── ui.sh                # UI formatter
+│   └── notifier.sh          # Notification module
 ├── config/
-│   └── sysguard.conf       # 配置文件
+│   └── sysguard.conf        # Configuration
 ├── data/
-│   └── history/            # JSON 历史数据
-└── scripts/
-    ├── lib/
-    │   ├── config.sh       # 配置库
-    │   ├── logger.sh       # 日志库
-    │   └── util.sh         # 工具库
-    ├── health_check.sh     # 健康检查
-    ├── diagnostics.sh      # 诊断引擎
-    ├── notifier.sh         # 通知模块
-    ├── trend.sh            # 趋势图表
-    ├── ui.sh              # UI 格式化
-    ├── clean.sh           # 清理模块
-    └── monitor.sh         # 监控引擎
+│   └── history/             # JSON history data
+└── lib/                     # Shared libraries
 ```
 
 ---
 
-## 🎯 与 AgentFlow 对比
+## 🎯 Comparison with AgentFlow
 
-| 维度 | AgentFlow | SysGuard |
-|------|-----------|----------|
-| 进程自愈 | ❌ | ✅ 透明通知 |
-| Gateway RPC 集成 | ❌ | ✅ 深度探测 |
-| 趋势预警 | ❌ | ✅ 趋势图表 |
-| IM 友好输出 | ⚠️ 基础 | ✅ 优化 |
-| 诊断知识库 | ❌ | ✅ 8大事件 |
+| Dimension | AgentFlow | SysGuard |
+|-----------|-----------|----------|
+| Process healing | ❌ | ✅ Transparent notification |
+| Gateway RPC integration | ❌ | ✅ Deep probe |
+| Trend charts | ❌ | ✅ Historical visualization |
+| IM-friendly output | ⚠️ Basic | ✅ Optimized |
+| Diagnostic knowledge base | ❌ | ✅ 8 hidden events |
 
 ---
 
-## 📄 许可证
+## 📄 License
 
 [MIT License](LICENSE)
 
 ---
 
-## 👤 作者
+## 👤 Author
 
-**曾鹏祥**
+**Zeng Pengxiang (曾鹏祥)**
 
 - GitHub: [Steventsang18](https://github.com/Steventsang18)
-- 主页: https://github.com/Steventsang18/sysguard
+- Home: https://github.com/Steventsang18/sysguard
 
 ---
 
-**🛡️ SysGuard - 守护你的系统**
+**🛡️ SysGuard — Guardian for your system**
