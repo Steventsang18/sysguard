@@ -1,0 +1,20 @@
+# Data directories - runtime data only
+data/logs/
+data/pid/
+data/process/
+data/history/*.json
+data/sysguard/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
